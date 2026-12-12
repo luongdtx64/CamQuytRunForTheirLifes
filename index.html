@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8fd3f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Giải cứu cam quýt</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="home" class="screen">
+  <canvas id="hero" width="260" height="120"></canvas>
+  <h1>Giải cứu cam quýt</h1>
+  <p id="wallet"></p>
+  <input id="name" maxlength="12" placeholder="Tên người chơi" aria-label="Tên người chơi">
+  <button class="btn" id="go">Chơi</button>
+  <button class="btn" id="top">Bảng xếp hạng</button>
+  <label class="btn" for="photo">Đổi mặt người đuổi</label>
+  <input type="file" id="photo" accept="image/*" hidden>
+  <p id="photoNote"></p>
+  <button class="btn" id="about">Credit</button>
+  <button class="btn" id="install">Tải về</button>
+  <p id="ios" hidden></p>
+</div>
+<div id="menu" class="screen" hidden>
+  <h1>Chọn mèo</h1>
+  <canvas id="sad" width="120" height="120" hidden></canvas>
+  <p id="result">Bấm vào một bé để bắt đầu</p>
+  <div class="cats">
+    <button class="cat" data-cat="cam"><canvas width="120" height="120"></canvas><b>Cam</b><small></small></button>
+    <button class="cat" data-cat="quyt"><canvas width="120" height="120"></canvas><b>Quýt</b><small></small></button>
+  </div>
+  <p class="hint">Vuốt trái, phải: đổi làn. Vuốt lên: nhảy. Vuốt xuống: trượt. Máy tính dùng phím mũi tên, P để dừng.</p>
+  <button class="btn back">Về menu</button>
+</div>
+<div id="credit" class="screen" hidden>
+  <h1>Credit</h1>
+  <p>From ETO CLUB WITH LOVE</p>
+  <p>A present for Thanh Thỏ</p>
+  <button class="btn back">Về menu</button>
+</div>
+<div id="rank" class="screen" hidden>
+  <h1>Bảng xếp hạng</h1>
+  <ol id="list"></ol>
+  <button class="btn back">Về menu</button>
+</div>
+<div id="paused" class="screen" hidden>
+  <h1>Tạm dừng</h1>
+  <button class="btn" id="resume">Chơi tiếp</button>
+  <button class="btn" id="sound">Tắt nhạc</button>
+  <button class="btn back">Về menu</button>
+</div>
+<button class="btn" id="pause" hidden>Dừng</button>
+<script src="game.js"></script>
+<script src="gfx.js"></script>
+<script src="ui.js"></script>
+<script src="scenes.js"></script>
+<script src="shop.js"></script>
+<script src="profiles.js"></script>
+<script src="outfits.js"></script>
+</body>
+</html>

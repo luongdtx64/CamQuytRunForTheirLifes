@@ -1,0 +1,33 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#8fd3f4;color:#3b2416;font-family:system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#game{display:block;width:100vw;height:100vh;height:100dvh}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:14px;overflow-y:auto;touch-action:pan-y;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:#fff6e6ee;text-align:center}
+.screen>:first-child{margin-top:auto}
+.screen>:last-child{margin-bottom:auto}
+.screen[hidden]{display:none}
+h1{font-size:clamp(28px,8vw,44px);font-weight:900}
+.cats{display:flex;gap:14px}
+button{font:inherit;color:inherit;cursor:pointer;border:3px solid #3b2416;border-radius:18px;background:#fff}
+button:focus-visible{outline:4px solid #1c7ed6;outline-offset:2px}
+.cat{display:flex;flex-direction:column;align-items:center;width:min(42vw,160px);padding:10px}
+.cat canvas{width:100%;max-width:120px}
+.cat b{font-size:22px}
+.cat[data-cat=cam]{background:#ffd8a8}
+.cat[data-cat=quyt]{background:#ffec99}
+.hint{font-size:14px}
+#ios{font-size:14px;max-width:300px}
+@media (max-height:480px){.cat canvas{max-width:70px}h1{font-size:26px}}
+.btn{padding:10px 20px;font-weight:700;min-width:220px;flex:none}
+#name{font:inherit;text-align:center;padding:10px;width:220px;border:3px solid #3b2416;border-radius:14px;user-select:text;-webkit-user-select:text}
+#list{text-align:left;font-size:20px;line-height:1.8;padding-left:28px}
+#pause{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top));min-width:90px;padding:6px 12px}
+#pause[hidden]{display:none}
+.screen{background:linear-gradient(160deg,#ffe8cc,#ffd8a8 45%,#a5d8ff)}
+#hero{width:260px;flex:none;filter:drop-shadow(0 6px 6px #0004)}
+h1{color:#d9480f;text-shadow:0 3px 0 #fff}
+.btn{background:linear-gradient(#fff,#ffe8cc);box-shadow:0 5px 0 #3b2416;text-align:center;cursor:pointer;border:3px solid #3b2416;border-radius:18px}
+.btn:active{box-shadow:0 1px 0 #3b2416;translate:0 4px}
+#go,#resume{background:linear-gradient(#ffa94d,#f76707);color:#fff;font-size:24px}
+.cat{box-shadow:0 5px 0 #3b2416}
+#sad{flex:none}
+#sad[hidden]{display:none}

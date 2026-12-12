@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap');
+body,button,input{font-family:'Baloo 2',system-ui,sans-serif}
+.screen{background:radial-gradient(#ffffff55 3px,transparent 4px) 0 0/34px 34px,linear-gradient(#4dabf7,#a5d8ff 60%,#8ce99a)}
+.screen[hidden]{display:none}
+.panel{margin:auto;flex:none;width:min(100%,400px);display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 20px 28px;background:#fff9ef;border:4px solid #2b1b17;border-radius:28px;box-shadow:0 10px 0 #2b1b1755}
+.panel h1{font-size:clamp(28px,8vw,38px);line-height:1.2;color:#f76707;text-shadow:0 3px 0 #2b1b17}
+.panel .btn{width:100%;min-width:0;font-size:18px;background:#fff;border:3px solid #2b1b17;border-radius:16px;box-shadow:0 5px 0 #2b1b17;padding:9px 12px}
+.panel .btn:active{box-shadow:0 1px 0 #2b1b17}
+.panel .btn.primary,#resume{background:#ff922b;color:#fff;font-size:24px;text-shadow:0 2px 0 #2b1b17}
+.panel #name{width:100%;background:#fff;border-color:#2b1b17}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;width:100%}
+.grid .btn{display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1.2}
+.grid .btn[hidden]{display:none}
+#photoNote:empty,#ios:empty{display:none}
+#list{align-self:stretch}
+#list li{border-bottom:2px dashed #ffd8a8}
