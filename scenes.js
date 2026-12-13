@@ -1,5 +1,5 @@
 // ===== Đổi cảnh theo điểm, vật to hơn, nhạc EDM. Nạp sau ui.js =====
-const SCENE_EVERY = 400; // cứ bao nhiêu điểm thì đổi cảnh
+const SCENE_EVERY = 1000; // cứ bao nhiêu điểm thì đổi cảnh
 const BIG = 1.2;         // độ phóng to vật phẩm, chướng ngại vật
 
 const rect = (x, y, w, h2, color) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h2); };
@@ -103,13 +103,6 @@ draw = function () {
   ctx.textBaseline = 'middle'; ctx.textAlign = 'right'; ctx.font = '800 24px "Baloo 2", system-ui';
   ctx.fillStyle = INK; ctx.fillText(Math.floor(score), W - 24, 40);
   ctx.fillStyle = '#e67700'; ctx.fillText('Xu ' + coins, W - 24, 70);
-  ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = '800 18px "Baloo 2", system-ui';
-  Object.keys(fx).filter(k => fx[k] > 0).forEach((k, i) => ctx.fillText(LABEL[k] + ' ' + Math.ceil(fx[k]) + 's', 18, 80 + i * 24));
-  if (playing && n > 0 && score % SCENE_EVERY < 25) { // báo tên cảnh mới
-    box(W / 2 - 100, 196, 200, 44, '#fff4e6', 22);
-    ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.font = '800 22px "Baloo 2", system-ui';
-    ctx.fillText(S.name, W / 2, 219);
-  }
 };
 
 // Phóng to 20%, không còn vòng nền phía sau

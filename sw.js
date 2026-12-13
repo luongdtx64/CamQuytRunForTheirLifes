@@ -1,5 +1,5 @@
-const CACHE = 'camquyt-v5';
-const FILES = ['./', 'index.html', 'style.css', 'game.js', 'gfx.js', 'cam-khoc.png', 'quyt-khoc.png', 'manifest.json', 'icon-192.png', 'icon-512.png', 'cam.png', 'quyt.png', 'chu.png'];
+const CACHE = 'camquyt-v7';
+const FILES = ["./", "cam-khoc.png", "cam.png", "chu.png", "game.js", "gfx.js", "icon-192.png", "icon-512.png", "img/magnet.png", "img/med.png", "img/owner.png", "img/pate.png", "img/robot.png", "img/slipper.png", "img/soup.png", "img/toilet.png", "index.html", "manifest.json", "outfits.js", "profiles.js", "quyt-khoc.png", "quyt.png", "scenes.js", "shop.js", "skills.js", "style.css", "ui.css", "ui.js"];
 self.addEventListener('install', e => {
   // thiếu file nào (vd chưa có ảnh) thì bỏ qua file đó
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.map(f => c.add(f)))));

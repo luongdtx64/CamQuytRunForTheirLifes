@@ -34,17 +34,18 @@ update = function (dt) {
 collect = (function (old) {
   return type => { if (type === 'pate') hp = Math.min(maxHp(), hp + 1); else old(type); };
 })(collect);
+const ITEM_RATE = 0.175; // tỉ lệ ra vật phẩm mỗi hàng
 spawn = function () {
   gap = speed * (0.95 + Math.random() * 0.4);
   const lanes = [-1, 0, 1].sort(() => Math.random() - 0.5);
   const count = Math.random() < Math.min(0.7, score / 600) ? 2 : 1;
   for (let i = 0; i < count; i++) things.push({ type: pick(Object.keys(TYPES)), lane: lanes[i], z: FAR });
-  const mid = FAR + gap * 0.3;
-  if (Math.random() < 0.25) {
+  const mid = FAR + gap * 0.3, roll = Math.random();
+  if (roll < ITEM_RATE) {
     let type = pick(['fish', 'pate', 'soup', 'med', 'magnet', 'clock']);
     if (type === 'pate' && hp >= maxHp()) type = 'fish';
     things.push({ type, lane: lanes[2], z: mid });
-  } else for (let i = 0; i < 5; i++) things.push({ type: 'coin', lane: lanes[2], z: mid + i * 70 });
+  } else if (roll >= 0.25) for (let i = 0; i < 5; i++) things.push({ type: 'coin', lane: lanes[2], z: mid + i * 70 });
 };
 const endGame = gameOver;
 gameOver = function (why) {
